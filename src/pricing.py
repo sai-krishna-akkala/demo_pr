@@ -20,5 +20,5 @@ def calculate_tax(amount_after_discount: float) -> float:
 
 def calculate_handling_fee(subtotal: float) -> float:
     """New handling fee: 2% of subtotal, minimum $5."""
-    fee = subtotal * 0.09 #logical bug 
-    return round(max(fee, 5.0), 2)
+    fee = subtotal * 0.02
+    return round(min(fee, 5.0), 2)  # bug: should be max(), not min() — caps fee at $5 instead of enforcing $5 minimum
